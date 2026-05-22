@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Golden Oak Poultry | Premium farm-fresh chicken & eggs</title>
+  <!-- Google Fonts for clean, professional typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 for professional icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefdf7;
+      color: #2b3a2b;
+      line-height: 1.5;
+    }
+    h1, h2, h3 {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    /* Header & Navigation */
+    header {
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e6e2d6;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #3a552a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo i {
+      color: #c98f3b;
+      font-size: 2rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      font-weight: 500;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2b3a2b;
+      transition: color 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: #c98f3b;
+    }
+    .btn-primary {
+      background: #c98f3b;
+      color: white !important;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(201, 143, 59, 0.25);
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: #b07b2e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(201, 143, 59, 0.3);
+    }
+    /* Hero section */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1586158291800-2665f07b3f44?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      color: white;
+      border-radius: 0 0 30px 30px;
+      margin-bottom: 40px;
+    }
+    .hero-content {
+      max-width: 650px;
+      padding: 40px 0;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      font-weight: 400;
+      opacity: 0.95;
+    }
+    .badge {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    /* About snippet */
+    .about-row {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      margin: 70px 0;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1 1 400px;
+    }
+    .about-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+      color: #2e4020;
+    }
+    .about-text p {
+      color: #4a5142;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+    .about-image {
+      flex: 1 1 400px;
+      background: #e7e1cf;
+      border-radius: 24px;
+      overflow: hidden;
+      height: 330px;
+      background: url('https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .stats {
+      display: flex;
+      gap: 30px;
+      margin-top: 24px;
+    }
+    .stat h3 {
+      font-size: 2rem;
+      color: #c98f3b;
+    }
+    /* Products section */
+    .products-section {
+      background: #f8f6f0;
+      border-radius: 40px;
+      padding: 50px 30px;
+      margin: 60px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      color: #2e4020;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: #5f6b50;
+      margin-bottom: 50px;
+      font-size: 1.1rem;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+    }
+    .product-icon {
+      font-size: 3rem;
+      color: #c98f3b;
+      margin-bottom: 18px;
+    }
+    .product-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-weight: 700;
+      font-size: 1.7rem;
+      color: #2b3a2b;
+      margin: 15px 0 8px;
+    }
+    .unit {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #6b6b6b;
+    }
+    /* Testimonials / trust */
+    .testimonial {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      margin: 50px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.04);
+    }
+    .testimonial blockquote {
+      flex: 2;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: #3f4936;
+      border-left: 4px solid #c98f3b;
+      padding-left: 25px;
+    }
+    .certifications {
+      flex: 1;
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      font-weight: 600;
+      color: #2b3a2b;
+    }
+    .certifications i {
+      color: #c98f3b;
+      margin-right: 5px;
+    }
+    /* Contact & Footer */
+    .contact-bar {
+      background: #2e4020;
+      color: white;
+      border-radius: 28px;
+      padding: 40px;
+      margin: 50px 0 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .contact-info i {
+      margin-right: 10px;
+      color: #c98f3b;
+    }
+    .contact-info p {
+      margin: 10px 0;
+      font-size: 1.1rem;
+    }
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: #6b705e;
+      border-top: 1px solid #e0dcd0;
+    }
+    @media (max-width: 700px) {
+      .nav-bar {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .contact-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="logo">
+        <i class="fas fa-feather-alt"></i> Golden Oak Poultry
+      </div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Our Farm</a>
+        <a href="#">Products</a>
+        <a href="#">Visit Us</a>
+        <a href="#" class="btn-primary"><i class="fas fa-phone-alt"></i> Order Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge"><i class="fas fa-check-circle"></i> Est. 1998 · Family-Run Farm</span>
+        <h1>Pasture-Raised Poultry<br>From Our Fields to Your Table</h1>
+        <p>Ethically raised broilers, fresh free-range eggs, and premium poultry goods delivered with integrity.</p>
+        <a href="#" class="btn-primary" style="font-size: 1.1rem;"><i class="fas fa-shopping-basket"></i> Explore Our Produce</a>
+      </div>
+    </section>
+
+    <!-- About & Philosophy -->
+    <div class="about-row">
+      <div class="about-text">
+        <h2>Rooted in tradition,<br>raised with care.</h2>
+        <p>At Golden Oak Poultry, we believe healthy soil and happy birds create exceptional flavor. Our flock roams on open pastures, enjoying natural forage and a non-GMO supplement diet. No antibiotics, no hormones — just pure, farm-fresh quality.</p>
+        <div class="stats">
+          <div class="stat"><h3>25+</h3><span>Years farming</span></div>
+          <div class="stat"><h3>1,200</h3><span>Happy hens</span></div>
+          <div class="stat"><h3>100%</h3><span>Pasture access</span></div>
+        </div>
+      </div>
+      <div class="about-image" title="Free-range chickens on green pasture"></div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-section">
+      <h2 class="section-title">What we offer</h2>
+      <p class="section-subtitle">Freshly harvested, farm-gate to your kitchen</p>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-icon"><i class="fas fa-egg"></i></div>
+          <h3>Farm Eggs</h3>
+          <p>Free-range, rich orange yolks. Sold by the dozen or half-case.</p>
+          <div class="price">$6.50 <span class="unit">/ dozen</span></div>
+          <p style="font-size:0.9rem; color:#5f6b50;">Also available: 30-egg flats</p>
+        </div>
+        <div class="product-card">
+          <div class="product-icon"><i class="fas fa-drumstick-bite"></i></div>
+          <h3>Whole Broiler Chicken</h3>
+          <p>Heritage breed, pasture-raised. Avg. weight 3.8–4.5 lbs.</p>
+          <div class="price">$5.75 <span class="unit">/ lb</span></div>
+          <p style="font-size:0.9rem; color:#5f6b50;">Fresh or frozen · vacuum sealed</p>
+        </div>
+        <div class="product-card">
+          <div class="product-icon"><i class="fas fa-box"></i></div>
+          <h3>Poultry Box</h3>
+          <p>Curated mix: 2 whole chickens + 2 dozen eggs + seasonal herb bundle.</p>
+          <div class="price">$48 <span class="unit">/ box</span></div>
+          <p style="font-size:0.9rem; color:#5f6b50;">Farm pickup or local delivery</p>
+        </div>
+        <div class="product-card">
+          <div class="product-icon"><i class="fas fa-seedling"></i></div>
+          <h3>Fertilizer & Compost</h3>
+          <p>Nutrient-rich poultry compost for gardens. Bulk pricing available.</p>
+          <div class="price">$12 <span class="unit">/ 20lb bag</span></div>
+          <p style="font-size:0.9rem; color:#5f6b50;">Organic matter for thriving soil</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust badge & Testimonial -->
+    <div class="testimonial">
+      <blockquote>
+        “Golden Oak’s chickens are the best I’ve ever roasted. The flavor is incomparable — you can taste the pasture. We order the poultry box every month for our family.”
+        <footer style="margin-top:15px; font-weight:600; font-style:normal;">— Michael & Sarah T., Local Customers</footer>
+      </blockquote>
+      <div class="certifications">
+        <div><i class="fas fa-certificate"></i> Animal Welfare Approved</div>
+        <div><i class="fas fa-leaf"></i> Non-GMO Feed</div>
+      </div>
+    </div>
+
+    <!-- Contact & Call to action -->
+    <div class="contact-bar">
+      <div class="contact-info">
+        <h2 style="font-family:'Merriweather',serif; margin-bottom:10px;">Ready to taste the difference?</h2>
+        <p><i class="fas fa-map-marker-alt"></i> 2478 Meadow Lane, Millbrook, NY</p>
+        <p><i class="fas fa-phone-alt"></i> (845) 555-1729</p>
+        <p><i class="fas fa-envelope"></i> orders@goldenoakpoultry.com</p>
+      </div>
+      <div>
+        <a href="#" class="btn-primary" style="background:white; color:#2e4020 !important; font-weight:700; padding:14px 32px;">
+          <i class="fas fa-calendar-alt"></i> Schedule Farm Visit
+        </a>
+        <p style="margin-top:12px; font-size:0.9rem;">Farm stand open Wed–Sun 9am–5pm</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container">
+    <p>© 2025 Golden Oak Poultry Farm. All rights reserved. · Proudly family-operated since 1998.</p>
+    <p style="font-size:0.85rem; margin-top:6px;"><i class="fas fa-tractor"></i> Follow us on Instagram & Facebook @GoldenOakPoultry</p>
+  </footer>
+</body>
+</html>
